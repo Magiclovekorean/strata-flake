@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
   dontBuild = true;
 
   src = fetchurl {
-    url = "https://github.com/Niko1221/Strata/releases/v${releaseVersion}/download/strata-control-${version}-${platform}.tar.gz";
+    url = "https://github.com/Niko1221/Strata/releases/download/v${releaseVersion}/strata-control-${version}-${platform}.tar.gz";
     inherit hash;
   };
 
