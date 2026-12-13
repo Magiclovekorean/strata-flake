@@ -3,6 +3,7 @@
   fetchurl,
   version,
   hash,
+  platform,
 }:
 stdenvNoCC.mkDerivation {
   pname = "strata-cli";
@@ -11,7 +12,7 @@ stdenvNoCC.mkDerivation {
   dontBuild = true;
 
   src = fetchurl {
-    url = "https://github.com/Niko1221/Strata/releases/latest/download/strata-control-${version}-linux-x86_64.tar.gz";
+    url = "https://github.com/Niko1221/Strata/releases/latest/download/strata-control-${version}-${platform}.tar.gz";
     inherit hash;
   };
 
