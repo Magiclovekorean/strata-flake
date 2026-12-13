@@ -2,6 +2,8 @@
 
 A Nix flake that packages [Strata](https://github.com/Niko1221/Strata), a CLI and GUI for local LLM inference.
 
+[![CI](https://github.com/Magiclovekorean/strata-flake/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Magiclovekorean/strata-flake/actions/workflows/ci.yml)
+
 ## Packages
 
 | Package      | Description                          | Systems                                         |
