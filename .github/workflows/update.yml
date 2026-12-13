@@ -1,0 +1,91 @@
+name: Update Strata Versions
+
+on:
+  schedule:
+    # Run every hour at minute 15 to avoid GitHub's hourly cron congestion
+    - cron: "15 * * * *"
+  workflow_dispatch: {}  # Allow manual trigger
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Check and Update Versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v16
+
+      - name: Run version updater
+        id: updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/update_versions.py
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet packages/versions.json; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No changes to versions.json"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "versions.json has changes:"
+            git diff packages/versions.json
+          fi
+
+      - name: Update flake.lock
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix flake update
+          echo "flake.lock updated"
+
+      - name: Validate flake
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix flake check
+
+      - name: Build Linux CLI package
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix build .#strata-cli --system x86_64-linux
+
+      - name: Build Linux GUI package
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix build .#strata-gui --system x86_64-linux
+
+      - name: Evaluate all supported systems
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix eval --json .#packages.x86_64-linux > /dev/null
+          nix eval --json .#packages.aarch64-linux > /dev/null
+          nix eval --json .#packages.aarch64-darwin > /dev/null
+          echo "All systems evaluate successfully"
+
+      - name: Create Pull Request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update Strata to ${{ steps.updater.outputs.new_version || 'latest' }}"
+          title: "chore: update Strata packages"
+          body: |
+            Automated update of Strata CLI and GUI packages.
+
+            This PR updates `packages/versions.json` and `flake.lock` to the latest stable release from upstream.
+          labels: |
+            automated
+            dependencies
+          branch: update/strata-versions
+          delete-branch: true
