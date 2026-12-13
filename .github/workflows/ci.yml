@@ -39,7 +39,3 @@ jobs:
           nix eval --json .#packages.aarch64-linux > /dev/null
           nix eval --json .#packages.aarch64-darwin > /dev/null
           echo "All systems evaluate successfully"
-
-      - name: Clean up build artifacts
-        run: |
-          rm -f result
