@@ -73,6 +73,11 @@ jobs:
           nix eval --json .#packages.aarch64-darwin > /dev/null
           echo "All systems evaluate successfully"
 
+      - name: Clean up build artifacts
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          rm -f result
+
       - name: Create Pull Request
         if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
