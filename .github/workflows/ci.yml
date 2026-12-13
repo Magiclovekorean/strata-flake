@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Flake
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v16
+
+      - name: Validate flake
+        run: |
+          nix flake check
+
+      - name: Build Linux CLI package
+        run: |
+          nix build .#strata-cli --system x86_64-linux
+
+      - name: Build Linux GUI package
+        run: |
+          nix build .#strata-gui --system x86_64-linux
+
+      - name: Evaluate all supported systems
+        run: |
+          nix eval --json .#packages.x86_64-linux > /dev/null
+          nix eval --json .#packages.aarch64-linux > /dev/null
+          nix eval --json .#packages.aarch64-darwin > /dev/null
+          echo "All systems evaluate successfully"
+
+      - name: Clean up build artifacts
+        run: |
+          rm -f result
