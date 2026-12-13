@@ -43,13 +43,24 @@ Use as a flake input:
 - `flake.nix`: version, platform and hash pins, and package outputs
 - `packages/strata-cli.nix`: CLI derivation
 - `packages/strata-gui.nix`: GUI derivation (AppImage)
+- `packages/versions.json`: version and hash pins for CLI (per-platform) and GUI
+- `scripts/update_versions.py`: automated updater script
+- `.github/workflows/update.yml`: hourly GitHub Actions workflow
 
 ## Updating
 
-Bump `version` and `hash` in `flake.nix`. To get a new hash, set it to an empty string and build, or run:
+Versions are updated automatically via GitHub Actions:
+
+- **Hourly scheduled runs** check for new stable releases
+- **Manual trigger** via Actions → "Update Strata Versions" → "Run workflow"
+- On new release: updates `packages/versions.json`, refreshes `flake.lock`, validates, builds, and opens a PR
+
+To update manually without the workflow:
 
 ```sh
-nix store prefetch-file --json <release-url>
+python3 scripts/update_versions.py
+nix flake update
+nix flake check
 ```
 
 The CLI and GUI are pre-built upstream binaries downloaded from the Strata GitHub releases.
