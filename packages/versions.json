@@ -1,27 +1,27 @@
 {
     "cli": {
-        "releaseVersion": "0.2.30",
+        "releaseVersion": "0.2.33",
         "assets": {
             "x86_64-linux": {
-                "version": "0.1.79",
+                "version": "0.1.83",
                 "platform": "linux-x86_64",
-                "hash": "sha256-9kcS0vmY4rvCJNeVju/3POiZISbQDsmmTUOl2otCSZc="
+                "hash": "sha256-Eo/vhPPPjqM1Ez+Tt6r0SIJRSuXhzQ5NuNwURZuowt0="
             },
             "aarch64-linux": {
-                "version": "0.1.79",
+                "version": "0.1.83",
                 "platform": "linux-aarch64",
-                "hash": "sha256-F8bd76t7OfYMlh0p2IMYdO0pwhWkdvBSlP35gYr6QPM="
+                "hash": "sha256-A/r+NoZ9kFopnjX4E2ffyyotC8DJIDOkTC1uhXaJSa4="
             },
             "aarch64-darwin": {
-                "version": "0.1.77",
+                "version": "0.1.83",
                 "platform": "macos-arm64",
-                "hash": "sha256-C8XXHK1aWh7DJIeLsWU4QT2dVyXlScRqBwuq/bkPdWY="
+                "hash": "sha256-nIBl+niY6T8sDbJ3BSid80OJYZcpvAunHygqjaxbNNw="
             }
         }
     },
     "gui": {
-        "releaseVersion": "0.2.30",
-        "version": "0.2.30",
-        "hash": "sha256-A+95M+skQEkyaMoGkONdNEd+THa9740leeC69ctcb/I="
+        "releaseVersion": "0.2.33",
+        "version": "0.2.33",
+        "hash": "sha256-0+wOcXmNsUswtj3ZOegXM4rfwQgP3ghQbGZfIPxE8Ak="
     }
 }
